@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../utils/app_config.dart';
+import 'package:fokus/app/shared/enums/timer_type.dart';
+import '../../shared/utils/app_config.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -25,7 +26,11 @@ class HomePage extends StatelessWidget {
                     height: 56,
                     child: ElevatedButton(
                       onPressed: () {
-                        // TODO: Implementar modo foco
+                        Navigator.pushNamed(
+                          context,
+                          '/timer',
+                          arguments: TimerType.focus,
+                        );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppConfig.buttonColor,
@@ -49,8 +54,23 @@ class HomePage extends StatelessWidget {
                     width: double.infinity,
                     height: 56,
                     child: ElevatedButton(
-                      onPressed: () {
-                        // TODO: Implementar pausa curta
+                      onPressed: () async {
+                        final result = await Navigator.pushNamed(
+                          context,
+                          '/timer',
+                          arguments: TimerType.shortBreak,
+                        );
+
+                        if (result != null) {
+                          showDialog(
+                            // ignore: use_build_context_synchronously
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              title: Text(result.toString()),
+                              backgroundColor: Colors.amber,
+                            ),
+                          );
+                        }
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppConfig.buttonColor,
@@ -75,7 +95,11 @@ class HomePage extends StatelessWidget {
                     height: 56,
                     child: ElevatedButton(
                       onPressed: () {
-                        // TODO: Implementar pausa longa
+                        Navigator.pushNamed(
+                          context,
+                          '/timer',
+                          arguments: TimerType.longBreak,
+                        );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppConfig.buttonColor,
